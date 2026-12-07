@@ -120,7 +120,7 @@
             app:isPreferenceVisible="false" />
 
         <SeekBarPreference
-            android:defaultValue="1"
+            android:defaultValue="8"
             android:icon="@drawable/ic_lines"
             android:max="25"
             app:key="concurrent_fragments"
