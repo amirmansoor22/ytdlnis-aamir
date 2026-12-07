@@ -118,6 +118,13 @@ class MainActivity : BaseActivity() {
         downloadCardViewModel = ViewModelProvider(this)[DownloadCardViewModel::class.java]
         preferences = PreferenceManager.getDefaultSharedPreferences(context)
 
+        // Floating download button: ask for "display over other apps" once, then keep it running.
+        if (!android.provider.Settings.canDrawOverlays(this) && !preferences.getBoolean("bubble_asked", false)) {
+            preferences.edit().putBoolean("bubble_asked", true).apply()
+            com.deniscerri.ytdl.receiver.ClipboardBubbleService.requestPermission(this)
+        }
+        com.deniscerri.ytdl.receiver.ClipboardBubbleService.startIfAllowed(this)
+
         if (preferences.getBoolean("incognito", false)) {
             lifecycleScope.launch(Dispatchers.IO){
                 resultViewModel.deleteAll()
