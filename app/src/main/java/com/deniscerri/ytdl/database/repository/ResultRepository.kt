@@ -191,16 +191,24 @@ class ResultRepository(private val resultDao: ResultDao, commandTemplateDao: Com
 
     private suspend fun getYoutubeVideo(inputQuery: String, resetResults: Boolean, addToResults: Boolean) : List<ResultItem>{
         val theURL = inputQuery.replace("([?&])list=[^&#]*&?".toRegex(), "$1").trimEnd('?', '&')
+        val startedAt = System.currentTimeMillis()
         val newpipeExtractorResult = if (isUsingNewPipeExtractorDataFetching()) {
             newPipeUtil.getVideoData(theURL)
         }else {
             Result.failure(Throwable())
         }
 
+        val usedSource: String
         val res = if (newpipeExtractorResult.isSuccess) {
+            usedSource = "NewPipe"
             newpipeExtractorResult.getOrNull()!!
         }else{
+            usedSource = "yt-dlp"
             ytdlpUtil.getFromYTDL( theURL, resultsGenerated = {})
+        }
+        val elapsedMs = System.currentTimeMillis() - startedAt
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            android.widget.Toast.makeText(context, "المصدر: $usedSource - ${elapsedMs} ms", android.widget.Toast.LENGTH_LONG).show()
         }
         currentCoroutineContext().ensureActive()
 
