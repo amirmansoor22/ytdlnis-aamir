@@ -2,10 +2,7 @@ name: Nightly release
 
 # Rebuilds the single "nightly" pre-release from main once a day, only if main moved since the last one
 on:
-  schedule:
-    - cron: "0 2 * * *"
   workflow_dispatch:
-
 permissions: {}
 
 concurrency:
