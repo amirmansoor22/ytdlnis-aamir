@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Original icon: a download arrow above a tray. -->
+<!-- Original icon: a large down arrow. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -7,8 +7,5 @@
     android:viewportHeight="108">
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M50,22 h8 v30 h10 l-14,14 l-14,-14 h10 z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M32,62 h6 v8 h32 v-8 h6 v16 a4,4 0 0 1 -4,4 h-36 a4,4 0 0 1 -4,-4 z" />
+        android:pathData="M46,26 h16 v30 h14 l-22,24 l-22,-24 h14 z" />
 </vector>
